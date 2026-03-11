@@ -1,0 +1,17 @@
+FROM node:20-alpine
+
+# Installer Docker CLI + plugin compose
+RUN apk add --no-cache docker-cli docker-cli-compose
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --production
+
+COPY src/ ./src/
+
+RUN mkdir -p data
+
+EXPOSE 4000
+
+CMD ["node", "src/index.js"]
